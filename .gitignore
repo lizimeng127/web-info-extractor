@@ -11,3 +11,4 @@ wheels/
 .pytest_cache/ 
 .workbuddy/ 
 __pycache__/ 
+.coverage 
