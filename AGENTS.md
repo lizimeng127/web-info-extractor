@@ -10,15 +10,30 @@
 - 按首次出现顺序去重
 
 ## 开发工具
-Python 3.12+、uv、pytest、Ruff
+Python 3.11+、uv、pytest、pytest-cov、Ruff、pre-commit
 
-## 代码组织
-- src/web_info_extractor/ 放业务代码
-- tests/ 放测试
-- HTML 解析与 HTTP 请求分离，便于测试
+## 实际项目结构
+- src/web_info_extractor/__init__.py：核心功能（parse_html、WebInfoExtractor、main）
+- src/web_info_extractor/__main__.py：python -m 入口
+- tests/test_web_info_extractor.py：单元测试
+- AGENTS.md：本文件
+- pyproject.toml：依赖与 Ruff 配置
+- .pre-commit-config.yaml：提交前检查配置
 
 ## 编码规范
 PEP 8，行宽 88，函数职责单一
+
+## 测试命令
+uv run pytest --cov=web_info_extractor --cov-branch --cov-report=term-missing
+
+## 覆盖率要求
+- 语句覆盖率 100%
+- 分支覆盖率 ≥ 50%
+
+## 质量检查命令
+uv run ruff check .
+uv run ruff format --check .
+uv run pre-commit run --all-files
 
 ## 对 Coding Agent 的要求
 - 修改前先读本文件
