@@ -7,7 +7,16 @@ authors = [
     { name = "lizimeng", email = "u202442425@xs.ustb.edu.cn" }
 ]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "requests>=2.34.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.9",
+]
 
 [project.scripts]
 web-info-extractor = "web_info_extractor:main"
