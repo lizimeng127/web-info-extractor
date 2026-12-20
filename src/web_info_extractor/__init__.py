@@ -61,7 +61,3 @@ def main() -> None:
     print(f"链接数: {len(links)}")
     for link in links:
         print(link)
-
-
-if __name__ == "__main__":
-    main()
